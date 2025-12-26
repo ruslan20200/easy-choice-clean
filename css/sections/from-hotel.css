@@ -1,0 +1,278 @@
+/* ==========================================================================
+   BUY SUN - Employer Provides Section Styles
+   Секция "Работодатель представляет" с фоновым изображением
+   ========================================================================== */
+
+.employer-provides {
+    position: relative;
+    min-height: 600px;
+    padding: 5rem 0;
+    background-image: url('../../assets/img/Bg-photoPart2.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-color: #1a1a2e;
+    overflow: hidden;
+}
+
+.employer-provides__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.employer-provides__container {
+    position: relative;
+    z-index: 2;
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 2.5rem;
+    text-align: center;
+}
+
+/* Header with Title Badge */
+.employer-provides__header {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--color-gradient);
+    border-radius: 2rem;
+    padding: 1rem 2rem;
+    margin: 0 auto 3rem;
+    box-shadow: 0 10px 30px rgba(0, 144, 255, 0.3);
+    width: fit-content;
+}
+
+.employer-provides__title {
+    font-family: var(--font-gotham);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--color-white);
+    margin: 0;
+    white-space: nowrap;
+}
+
+.employer-provides__arrow {
+    width: 24px;
+    height: 24px;
+    color: var(--color-white);
+    flex-shrink: 0;
+}
+
+/* Grid */
+.employer-provides__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    align-items: stretch;
+}
+
+/* Card */
+.employer-provides__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: var(--color-gradient);
+    border-radius: 2rem;
+    padding: 2rem 1.5rem;
+    box-shadow: 0 10px 30px rgba(0, 144, 255, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.6s ease-out;
+    min-height: 100%;
+    opacity: 0;
+    transform: translateY(30px);
+    will-change: opacity, transform;
+}
+
+.employer-provides__card.in-view {
+    opacity: 1;
+    transform: translateY(0);
+    will-change: auto;
+}
+
+.employer-provides__card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 144, 255, 0.4);
+}
+
+/* Number Badge */
+.employer-provides__number {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-white);
+    border-radius: 50%;
+    font-family: var(--font-gotham);
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--color-black);
+    z-index: 1;
+}
+
+/* Icon */
+.employer-provides__icon {
+    width: 4rem;
+    height: 4rem;
+    margin: 1.5rem 0 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.employer-provides__icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+/* Text */
+.employer-provides__text {
+    font-family: var(--font-futura);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--color-white);
+    margin: 0;
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+}
+
+/* Responsive */
+@media screen and (max-width: 1200px) {
+    .employer-provides__container {
+        padding: 0 2rem;
+    }
+    
+    .employer-provides__grid {
+        gap: 1.25rem;
+    }
+    
+    .employer-provides__card {
+        padding: 1.75rem 1.25rem;
+    }
+}
+
+@media screen and (max-width: 1024px) {
+    .employer-provides {
+        background-attachment: scroll;
+    }
+    
+    .employer-provides__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .employer-provides__header {
+        padding: 0.875rem 1.75rem;
+    }
+    
+    .employer-provides__title {
+        font-size: 1.5rem;
+    }
+}
+
+/* Mobile First - до 768px */
+@media screen and (max-width: 768px) {
+    .employer-provides {
+        min-height: auto;
+        padding: 3rem 0;
+        background-attachment: scroll;
+    }
+    
+    .employer-provides__container {
+        padding: 0 1.25rem;
+    }
+    
+    .employer-provides__header {
+        padding: 0.75rem 1.5rem;
+        margin-bottom: 2.5rem;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .employer-provides__title {
+        font-size: 1.25rem;
+        white-space: normal;
+        text-align: center;
+    }
+    
+    .employer-provides__arrow {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .employer-provides__grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem;
+    }
+    
+    .employer-provides__card {
+        padding: 1.5rem 1rem;
+        border-radius: 1.5rem;
+    }
+    
+    .employer-provides__number {
+        width: 2rem;
+        height: 2rem;
+        font-size: 1rem;
+        top: 0.75rem;
+        left: 0.75rem;
+    }
+    
+    .employer-provides__icon {
+        width: 3.5rem;
+        height: 3.5rem;
+        margin: 1.25rem 0 1rem;
+    }
+    
+    .employer-provides__text {
+        font-size: 0.875rem;
+    }
+}
+
+/* До 480px: 1 колонка */
+@media screen and (max-width: 480px) {
+    .employer-provides {
+        padding: 2.5rem 0;
+    }
+    
+    .employer-provides__header {
+        padding: 0.625rem 1.25rem;
+        margin-bottom: 2rem;
+    }
+    
+    .employer-provides__title {
+        font-size: 1.125rem;
+    }
+    
+    .employer-provides__grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .employer-provides__card {
+        padding: 1.75rem 1.25rem;
+    }
+    
+    .employer-provides__icon {
+        width: 3rem;
+        height: 3rem;
+    }
+    
+    .employer-provides__text {
+        font-size: 0.8125rem;
+    }
+}
+

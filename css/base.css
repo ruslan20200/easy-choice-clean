@@ -1,0 +1,281 @@
+/* ==========================================================================
+   BUY SUN - Base Styles
+   Шрифты, переменные, сброс стилей
+   ========================================================================== */
+
+/* CSS Variables */
+:root {
+    /* Colors */
+    --color-primary: #0090FF;
+    --color-primary-dark: #0076D6;
+    --color-primary-darker: #005BB5;
+    --color-gradient: linear-gradient(135deg, #0090FF 0%, #0076D6 50%, #005BB5 100%);
+    --color-bg-light: #F3F4F4;
+    --color-black: #000000;
+    --color-white: #ffffff;
+    --color-gray-light: #c2c2c2;
+    --color-overlay: rgba(0, 0, 0, 0.75);
+    
+    /* Typography */
+    --font-gotham: 'Gotham', Arial, sans-serif;
+    --font-futura: 'Futura', Arial, sans-serif;
+    --font-unbounded: 'Unbounded', Arial, sans-serif;
+    
+    /* Spacing */
+    --container-max-width: 1200px;
+    --section-padding: 60px;
+    
+    /* Transitions */
+    --transition-fast: 0.2s ease-in-out;
+    --transition-normal: 0.3s ease-in-out;
+}
+
+/* Font Faces */
+@font-face {
+    font-family: 'Gotham';
+    src: url('../assets/fonts/gotham_light.woff') format('woff');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Gotham';
+    src: url('../assets/fonts/gotham_medium.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Gotham';
+    src: url('../assets/fonts/gotham_bold.woff') format('woff');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Gotham';
+    src: url('../assets/fonts/gotham_black.woff') format('woff');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Futura';
+    src: url('../assets/fonts/futuramdbtrusbyme_me.woff') format('woff');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Futura';
+    src: url('../assets/fonts/futuramdbtrusbyme_bo.woff') format('woff');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Reset & Base */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    background-color: var(--color-black);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-gotham);
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--color-black);
+    background-color: var(--color-black);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography Base */
+h1, h2, h3, h4, h5, h6 {
+    margin: 0;
+    font-weight: 700;
+}
+
+p {
+    margin: 0;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: opacity var(--transition-fast);
+}
+
+a:hover {
+    opacity: 0.9;
+}
+
+ul, ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+    padding: 0;
+}
+
+input, textarea {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+/* Utility Classes */
+.container {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-left {
+    text-align: left;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Screen Reader Only */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+@media screen and (max-width: 1200px) {
+    .container {
+        padding: 0 20px;
+    }
+}
+
+@media screen and (max-width: 640px) {
+    :root {
+        --section-padding: 40px;
+    }
+}
+
+/* ==========================================================================
+   Custom Scrollbar
+   ========================================================================== */
+
+/* WebKit browsers (Chrome, Safari, Edge) - Desktop */
+@media screen and (min-width: 769px) {
+    ::-webkit-scrollbar {
+        width: 12px;
+        height: 12px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.08);
+        border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: var(--color-primary);
+        border-radius: 10px;
+        border: 2px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 0 10px rgba(0, 144, 255, 0.5);
+        transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--color-primary-dark);
+        box-shadow: 0 0 15px rgba(0, 144, 255, 0.7);
+        transform: scaleX(1.1);
+    }
+
+    ::-webkit-scrollbar-thumb:active {
+        background: var(--color-primary-darker);
+        box-shadow: 0 0 20px rgba(0, 144, 255, 0.9);
+    }
+}
+
+/* Mobile - Hide custom scrollbar, use native */
+@media screen and (max-width: 768px) {
+    ::-webkit-scrollbar {
+        width: 4px;
+        height: 4px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: rgba(0, 144, 255, 0.3);
+        border-radius: 2px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: rgba(0, 144, 255, 0.5);
+    }
+}
+
+/* Firefox - Desktop */
+@media screen and (min-width: 769px) {
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-primary) rgba(0, 0, 0, 0.08);
+    }
+}
+
+/* Firefox - Mobile */
+@media screen and (max-width: 768px) {
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(0, 144, 255, 0.3) transparent;
+    }
+}
+
+/* Smooth scrollbar animation */
+html {
+    scrollbar-gutter: stable;
+}

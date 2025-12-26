@@ -1,0 +1,432 @@
+/* ==========================================================================
+   BUY SUN - How It Works Instruction Section
+   Modern visual onboarding flow with step cards
+   ========================================================================== */
+
+.how-it-works {
+    background: linear-gradient(135deg, #e8f4fd 0%, #d1e9f9 100%);
+    border-radius: 20px;
+    padding: 30px 20px;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+/* Decorative background element */
+.how-it-works::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(0, 144, 255, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* Header with language toggle */
+.how-it-works__header {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 30px;
+}
+
+/* Language Toggle - Pill Style */
+.lang-toggle {
+    display: flex;
+    gap: 0;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 25px;
+    padding: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.lang-toggle__btn {
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    background: transparent;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    color: #666;
+    transition: all 0.3s ease;
+    outline: none;
+    min-width: 45px;
+    text-align: center;
+}
+
+.lang-toggle__btn:hover {
+    color: #0090FF;
+    background-color: rgba(0, 144, 255, 0.1);
+}
+
+.lang-toggle__btn:focus {
+    outline: 2px solid #0090FF;
+    outline-offset: 2px;
+}
+
+.lang-toggle__btn[aria-pressed="true"] {
+    background-color: #0090FF;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 144, 255, 0.3);
+}
+
+/* Steps Container */
+.how-it-works__steps {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Step Card */
+.step-card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 24px;
+    padding-top: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    position: relative;
+    border: 2px solid transparent;
+    height: 100%;
+    min-height: 220px;
+    width: 100%;
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.step-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0, 144, 255, 0.2);
+    border-color: rgba(0, 144, 255, 0.3);
+}
+
+.step-card.hover-glow {
+    box-shadow: 0 8px 24px rgba(0, 144, 255, 0.3);
+}
+
+/* Step Number */
+.step-card__number {
+    position: absolute;
+    top: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, #0090FF 0%, #0076D6 100%);
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0, 144, 255, 0.3);
+    z-index: 2;
+}
+
+/* Step Icon */
+.step-card__icon {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, rgba(0, 144, 255, 0.1) 0%, rgba(0, 118, 214, 0.1) 100%);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    color: #0090FF;
+    transition: all 0.3s ease;
+}
+
+.step-card:hover .step-card__icon {
+    background: linear-gradient(135deg, rgba(0, 144, 255, 0.15) 0%, rgba(0, 118, 214, 0.15) 100%);
+    transform: scale(1.1);
+}
+
+.step-card__icon svg {
+    width: 32px;
+    height: 32px;
+    stroke-width: 2;
+}
+
+/* Step Title */
+.step-card__title {
+    font-family: var(--font-gotham), -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: #111;
+    margin: 0 0 8px 0;
+    line-height: 1.5;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: normal;
+}
+
+/* Step Text */
+.step-card__text {
+    font-family: var(--font-gotham), -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #666;
+    margin: 0;
+    line-height: 1.6;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: normal;
+}
+
+/* Footer Note */
+.how-it-works__footer {
+    font-family: var(--font-gotham), -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 400;
+    color: #888;
+    margin: 0;
+    padding-top: 20px;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    position: relative;
+    z-index: 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: normal;
+}
+
+/* Screen Reader Only */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* Tablet: 2x2 Grid */
+@media screen and (min-width: 768px) {
+    .how-it-works {
+        padding: 40px 30px;
+    }
+
+    .how-it-works__steps {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+        align-items: stretch;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .step-card {
+        padding: 28px 24px;
+        padding-top: 44px;
+        min-height: 240px;
+    }
+
+    .step-card__number {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+        top: 0px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    
+    .step-card__title {
+        min-height: 56px;
+    }
+    
+    .step-card__text {
+        min-height: 45px;
+    }
+
+    .step-card__icon {
+        width: 72px;
+        height: 72px;
+        margin-bottom: 20px;
+    }
+
+    .step-card__icon svg {
+        width: 36px;
+        height: 36px;
+    }
+
+    .step-card__title {
+        font-size: 20px;
+        line-height: 1.5;
+    }
+
+    .step-card__text {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+}
+
+/* Desktop: 4 Cards in a Row */
+@media screen and (min-width: 1024px) {
+    .how-it-works {
+        padding: 40px 30px;
+    }
+
+    .how-it-works__steps {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+        align-items: stretch;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    
+    .step-card__title {
+        min-height: 48px;
+        font-size: 17px;
+    }
+    
+    .step-card__text {
+        min-height: 40px;
+        font-size: 13px;
+    }
+
+    .step-card {
+        padding: 24px 16px;
+        padding-top: 44px;
+        min-height: 220px;
+    }
+    
+    .step-card__number {
+        left: 50%;
+        transform: translateX(-50%);
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+        top: 0px;
+    }
+    
+    .step-card__icon {
+        width: 60px;
+        height: 60px;
+        margin-bottom: 14px;
+    }
+    
+    .step-card__icon svg {
+        width: 30px;
+        height: 30px;
+    }
+}
+
+/* Mobile: Horizontal Scroll Option (Alternative - Currently using vertical stack) */
+@media screen and (max-width: 767px) {
+    .how-it-works {
+        padding: 25px 15px;
+    }
+
+    /* Optional: Uncomment below for horizontal scroll on mobile */
+    /*
+    .how-it-works__steps {
+        display: flex;
+        flex-direction: row;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 16px;
+        padding-bottom: 10px;
+    }
+
+    .how-it-works__steps::-webkit-scrollbar {
+        height: 6px;
+    }
+
+    .how-it-works__steps::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 3px;
+    }
+
+    .how-it-works__steps::-webkit-scrollbar-thumb {
+        background: rgba(0, 144, 255, 0.5);
+        border-radius: 3px;
+    }
+
+    .step-card {
+        flex: 0 0 calc(85% - 8px);
+        scroll-snap-align: start;
+    }
+    */
+
+    .step-card {
+        padding: 20px;
+        padding-top: 36px;
+        min-height: 200px;
+    }
+
+    .step-card__number {
+        width: 32px;
+        height: 32px;
+        font-size: 16px;
+        top: 0px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    
+    .step-card__title {
+        min-height: 48px;
+    }
+    
+    .step-card__text {
+        min-height: 40px;
+    }
+
+    .step-card__icon {
+        width: 56px;
+        height: 56px;
+        margin-bottom: 14px;
+    }
+
+    .step-card__icon svg {
+        width: 28px;
+        height: 28px;
+    }
+
+    .step-card__title {
+        font-size: 17px;
+        line-height: 1.5;
+    }
+
+    .step-card__text {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+}

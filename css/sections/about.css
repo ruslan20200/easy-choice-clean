@@ -1,0 +1,281 @@
+/* ==========================================================================
+   BUY SUN - About Section Styles
+   Секции "О Малике" (reliable approach и detailed)
+   ========================================================================== */
+
+/* Reliable Approach Section - Fixed Background Parallax */
+.reliable-approach {
+    position: relative;
+    min-height: 600px;
+    padding: 5rem 0;
+    background-image: url('../../assets/img/city-view-from-sea1.png');
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+
+.reliable-approach__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+.reliable-approach__container {
+    position: relative;
+    z-index: 2;
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 2.5rem;
+}
+
+.reliable-approach__content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.reliable-approach__image {
+    width: 100%;
+    max-width: 500px;
+}
+
+.reliable-approach__image img {
+    width: 100%;
+    height: auto;
+    border-radius: 1rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    display: block;
+}
+
+.reliable-approach__text {
+    color: var(--color-white);
+}
+
+.reliable-approach__title {
+    font-family: var(--font-gotham);
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-white);
+    margin-bottom: 1.5rem;
+}
+
+.reliable-approach__description {
+    font-family: var(--font-futura);
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: var(--color-white);
+    margin: 0;
+}
+
+/* Who Am I Section */
+.who-am-i {
+    padding: 5rem 0;
+    background-color: var(--color-white);
+}
+
+.who-am-i__container {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 2.5rem;
+}
+
+.who-am-i__wrapper {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    will-change: opacity, transform;
+}
+
+.who-am-i__wrapper.in-view {
+    opacity: 1;
+    transform: translateY(0);
+    will-change: auto;
+}
+
+.who-am-i__image {
+    flex: 0 0 450px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease-out 0.2s, transform 0.7s ease-out 0.2s;
+    will-change: opacity, transform;
+}
+
+.who-am-i__wrapper.in-view .who-am-i__image {
+    opacity: 1;
+    transform: translateY(0);
+    will-change: auto;
+}
+
+.who-am-i__image img {
+    width: 100%;
+    height: auto;
+    border-radius: 2rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    display: block;
+}
+
+.who-am-i__content {
+    flex: 1;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease-out 0.4s, transform 0.7s ease-out 0.4s;
+    will-change: opacity, transform;
+}
+
+.who-am-i__wrapper.in-view .who-am-i__content {
+    opacity: 1;
+    transform: translateY(0);
+    will-change: auto;
+}
+
+.who-am-i__title {
+    font-family: var(--font-gotham);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-black);
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+.who-am-i__text {
+    font-family: var(--font-futura);
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: var(--color-black);
+    margin: 0;
+}
+
+/* Responsive */
+@media screen and (max-width: 1200px) {
+    .reliable-approach__container,
+    .who-am-i__container {
+        padding: 0 2rem;
+    }
+    
+    .reliable-approach__title {
+        font-size: 2rem;
+    }
+    
+    .reliable-approach__description {
+        font-size: 1rem;
+    }
+    
+    .who-am-i__wrapper {
+        gap: 3rem;
+    }
+    
+    .who-am-i__image {
+        flex: 0 0 400px;
+    }
+    
+    .who-am-i__title {
+        font-size: 2rem;
+    }
+    
+    .who-am-i__text {
+        font-size: 1rem;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    /* Отключить fixed-эффект на мобильных */
+    .reliable-approach {
+        background-attachment: scroll;
+        min-height: auto;
+        padding: 3rem 0;
+    }
+    
+    .reliable-approach__container {
+        padding: 0 1.25rem;
+    }
+    
+    .reliable-approach__content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .reliable-approach__image {
+        max-width: 100%;
+        order: 1;
+    }
+    
+    .reliable-approach__text {
+        order: 2;
+        text-align: center;
+    }
+    
+    .reliable-approach__title {
+        font-size: 1.75rem;
+        margin-bottom: 1.25rem;
+    }
+    
+    .reliable-approach__description {
+        font-size: 0.9375rem;
+        line-height: 1.7;
+    }
+}
+
+/* Mobile First - до 768px */
+@media screen and (max-width: 768px) {
+    .who-am-i {
+        padding: 3rem 0;
+    }
+    
+    .who-am-i__container {
+        padding: 0 1.25rem;
+    }
+    
+    .who-am-i__wrapper {
+        flex-direction: column;
+        gap: 2.5rem;
+    }
+    
+    .who-am-i__image {
+        flex: 0 0 auto;
+        width: 100%;
+        max-width: 100%;
+    }
+    
+    .who-am-i__content {
+        text-align: center;
+    }
+    
+    .who-am-i__title {
+        font-size: 1.75rem;
+        margin-bottom: 1.25rem;
+    }
+    
+    .who-am-i__text {
+        font-size: 0.9375rem;
+        line-height: 1.7;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .who-am-i {
+        padding: 2.5rem 0;
+    }
+    
+    .who-am-i__wrapper {
+        gap: 2rem;
+    }
+    
+    .who-am-i__title {
+        font-size: 1.5rem;
+    }
+    
+    .who-am-i__text {
+        font-size: 0.875rem;
+    }
+}

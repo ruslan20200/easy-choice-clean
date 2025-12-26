@@ -1,0 +1,211 @@
+/* ==========================================================================
+   BUY SUN - Partners Section Styles
+   Секция партнеров с бесконечной горизонтальной анимацией (marquee)
+   ========================================================================== */
+
+.partners {
+    padding: 4rem 0;
+    background-color: var(--color-white);
+    overflow: hidden;
+}
+
+.partners__container {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0;
+}
+
+.partners__title {
+    font-family: var(--font-gotham);
+    font-size: 2.25rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--color-black);
+    padding: 0 2.5rem;
+}
+
+.partners__marquee {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Marquee Row */
+.partners__row {
+    display: flex;
+    gap: 1.5rem;
+    width: fit-content;
+    will-change: transform;
+}
+
+/* Partner Logo */
+.partner-logo {
+    flex-shrink: 0;
+    width: 220px;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem;
+    background-color: var(--color-primary);
+    border-radius: 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.partner-logo:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.partner-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 0.5rem;
+}
+
+/* Animation - Left (Top and Bottom rows) */
+@keyframes marqueeLeft {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* Animation - Right (Middle row) */
+@keyframes marqueeRight {
+    0% {
+        transform: translateX(-50%);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+.partners__row--left {
+    animation: marqueeLeft 90s linear infinite;
+}
+
+.partners__row--right {
+    animation: marqueeRight 90s linear infinite;
+}
+
+/* Responsive */
+@media screen and (max-width: 1200px) {
+    .partners__title {
+        font-size: 2rem;
+        padding: 0 2rem;
+    }
+    
+    .partner-logo {
+        width: 180px;
+        height: 180px;
+    }
+    
+    .partners__row {
+        gap: 1.25rem;
+    }
+}
+
+@media screen and (max-width: 960px) {
+    .partners {
+        padding: 3rem 0;
+    }
+    
+    .partners__title {
+        font-size: 1.75rem;
+        margin-bottom: 2.5rem;
+        padding: 0 1.5rem;
+    }
+    
+    .partners__marquee {
+        gap: 1.25rem;
+    }
+    
+    .partner-logo {
+        width: 160px;
+        height: 160px;
+        padding: 0.625rem;
+    }
+    
+    .partners__row {
+        gap: 1rem;
+    }
+    
+    .partners__row--left {
+        animation-duration: 100s;
+    }
+    
+    .partners__row--right {
+        animation-duration: 100s;
+    }
+}
+
+/* Mobile First - до 768px */
+@media screen and (max-width: 768px) {
+    .partners {
+        padding: 2.5rem 0;
+    }
+    
+    .partners__title {
+        font-size: 1.5rem;
+        margin-bottom: 2rem;
+        padding: 0 1.25rem;
+    }
+    
+    .partners__marquee {
+        gap: 1rem;
+    }
+    
+    .partner-logo {
+        width: 140px;
+        height: 140px;
+        padding: 0.5rem;
+    }
+    
+    .partners__row {
+        gap: 0.875rem;
+    }
+    
+    .partners__row--left {
+        animation-duration: 110s;
+    }
+    
+    .partners__row--right {
+        animation-duration: 110s;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .partners {
+        padding: 2rem 0;
+    }
+    
+    .partners__title {
+        font-size: 1.25rem;
+        margin-bottom: 1.5rem;
+        padding: 0 1rem;
+    }
+    
+    .partner-logo {
+        width: 110px;
+        height: 110px;
+        padding: 0.5rem;
+    }
+    
+    .partners__row {
+        gap: 0.75rem;
+    }
+    
+    .partners__row--left {
+        animation-duration: 120s;
+    }
+    
+    .partners__row--right {
+        animation-duration: 120s;
+    }
+}

@@ -1,0 +1,157 @@
+/* ==========================================================================
+   BUY SUN - Footer Styles
+   Минималистичный премиальный footer
+   ========================================================================== */
+
+.footer-new {
+    background-color: var(--color-black);
+    color: var(--color-white);
+    padding: 5rem 2.5rem;
+    overflow: hidden;
+}
+
+.footer-new__container {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3rem;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    will-change: opacity, transform;
+}
+
+.footer-new__container.in-view {
+    opacity: 1;
+    transform: translateY(0);
+    will-change: auto;
+}
+
+/* Logo */
+.footer-new__logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.footer-new__logo-line {
+    font-family: var(--font-gotham);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-white);
+    letter-spacing: 0.15em;
+    line-height: 1;
+}
+
+/* Social Links */
+.footer-new__social {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.footer-new__social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    background-color: var(--color-primary);
+    border-radius: 50%;
+    color: var(--color-white);
+    transition: transform 0.4s ease, background-color 0.4s ease, box-shadow 0.4s ease;
+    will-change: transform;
+}
+
+.footer-new__social-link:hover {
+    transform: scale(1.1);
+    background-color: var(--color-primary-dark);
+    box-shadow: 0 0 20px rgba(0, 144, 255, 0.5);
+}
+
+.footer-new__social-link svg {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+}
+
+/* Responsive */
+@media screen and (max-width: 960px) {
+    .footer-new {
+        padding: 4rem 2rem;
+    }
+    
+    .footer-new__container {
+        gap: 2.5rem;
+    }
+    
+    .footer-new__logo-line {
+        font-size: 2.25rem;
+    }
+    
+    .footer-new__social {
+        gap: 1.25rem;
+    }
+}
+
+/* Mobile First - до 768px */
+@media screen and (max-width: 768px) {
+    .footer-new {
+        padding: 3.5rem 1.5rem;
+    }
+    
+    .footer-new__container {
+        gap: 2.5rem;
+    }
+    
+    .footer-new__logo-line {
+        font-size: 2rem;
+        letter-spacing: 0.1em;
+    }
+    
+    .footer-new__social {
+        gap: 1.5rem;
+    }
+    
+    .footer-new__social-link {
+        width: 48px;
+        height: 48px;
+    }
+    
+    .footer-new__social-link svg {
+        width: 22px;
+        height: 22px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .footer-new {
+        padding: 3rem 1.25rem;
+    }
+    
+    .footer-new__container {
+        gap: 2rem;
+    }
+    
+    .footer-new__logo-line {
+        font-size: 1.75rem;
+    }
+    
+    .footer-new__social {
+        gap: 1.25rem;
+    }
+    
+    .footer-new__social-link {
+        width: 44px;
+        height: 44px;
+    }
+    
+    .footer-new__social-link svg {
+        width: 20px;
+        height: 20px;
+    }
+}

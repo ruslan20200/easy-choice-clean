@@ -1,0 +1,185 @@
+/* ==========================================================================
+   BUY SUN - Gallery Section Styles
+   Современная галерея с "живыми" фотографиями
+   ========================================================================== */
+
+.gallery-new {
+    padding: 5rem 0;
+    background-color: var(--color-white);
+    overflow: hidden;
+}
+
+.gallery-new__container {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 2.5rem;
+}
+
+.gallery-new__title {
+    font-family: var(--font-gotham);
+    font-size: 2.25rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--color-black);
+}
+
+.gallery-new__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+/* Gallery Item */
+.gallery-new__item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1rem;
+    aspect-ratio: 1;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    will-change: opacity, transform;
+}
+
+.gallery-new__item.in-view {
+    transition: transform 0.4s ease, opacity 0.6s ease-out;
+}
+
+.gallery-new__item.in-view {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.6s ease-out, transform 0.5s ease;
+    will-change: transform;
+}
+
+.gallery-new__item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 1rem;
+    display: block;
+    animation: photoPulse 7s ease-in-out infinite;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    will-change: transform;
+}
+
+/* "Living" Photo Animation - едва заметное "дыхание" */
+@keyframes photoPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.015);
+    }
+}
+
+/* Hover Effect */
+.gallery-new__item:hover {
+    transform: translateY(-4px);
+    transition: transform 0.5s ease;
+}
+
+.gallery-new__item:hover img {
+    animation: none;
+    transform: scale(1.05);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+/* Responsive */
+@media screen and (max-width: 1200px) {
+    .gallery-new__container {
+        padding: 0 2rem;
+    }
+    
+    .gallery-new__grid {
+        gap: 1.25rem;
+    }
+}
+
+@media screen and (max-width: 960px) {
+    .gallery-new {
+        padding: 4rem 0;
+    }
+    
+    .gallery-new__container {
+        padding: 0 1.5rem;
+    }
+    
+    .gallery-new__title {
+        font-size: 2rem;
+        margin-bottom: 2.5rem;
+    }
+    
+    .gallery-new__grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.25rem;
+    }
+    
+    .gallery-new__item img {
+        animation-duration: 8s;
+    }
+}
+
+/* Mobile First - до 768px */
+@media screen and (max-width: 768px) {
+    .gallery-new {
+        padding: 3rem 0;
+    }
+    
+    .gallery-new__container {
+        padding: 0 1.25rem;
+    }
+    
+    .gallery-new__title {
+        font-size: 1.75rem;
+        margin-bottom: 2rem;
+    }
+    
+    .gallery-new__grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+    
+    .gallery-new__item img {
+        animation-duration: 9s;
+    }
+    
+    .gallery-new__item:hover {
+        transform: none;
+    }
+    
+    .gallery-new__item:hover img {
+        transform: scale(1);
+        box-shadow: none;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .gallery-new {
+        padding: 2.5rem 0;
+    }
+    
+    .gallery-new__container {
+        padding: 0 1rem;
+    }
+    
+    .gallery-new__title {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .gallery-new__grid {
+        gap: 0.75rem;
+    }
+    
+    .gallery-new__item {
+        border-radius: 0.75rem;
+    }
+    
+    .gallery-new__item img {
+        border-radius: 0.75rem;
+        animation-duration: 10s;
+    }
+}

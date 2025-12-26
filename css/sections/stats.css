@@ -1,0 +1,221 @@
+/* ==========================================================================
+   BUY SUN - Why Buy Sun Section Styles
+   Секция "Почему BUY SUN?" с фоновым изображением
+   ========================================================================== */
+
+.why-buy-sun {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url('../../assets/img/photoBG-3.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Dark Overlay */
+.why-buy-sun__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.65);
+    z-index: 1;
+}
+
+/* Content */
+.why-buy-sun__content {
+    position: relative;
+    z-index: 2;
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 5rem 2.5rem;
+    text-align: center;
+    width: 100%;
+}
+
+/* Title */
+.why-buy-sun__title {
+    font-family: var(--font-gotham);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-white);
+    margin-bottom: 4rem;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    will-change: opacity, transform;
+}
+
+.why-buy-sun__title.in-view {
+    opacity: 1;
+    transform: translateY(0);
+    will-change: auto;
+}
+
+/* Grid */
+.why-buy-sun__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+    align-items: start;
+}
+
+/* Stat Item */
+.why-buy-sun__item {
+    text-align: center;
+    color: var(--color-white);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    will-change: opacity, transform;
+}
+
+.why-buy-sun__item:nth-child(1) {
+    transition-delay: 0.2s;
+}
+
+.why-buy-sun__item:nth-child(2) {
+    transition-delay: 0.4s;
+}
+
+.why-buy-sun__item:nth-child(3) {
+    transition-delay: 0.6s;
+}
+
+.why-buy-sun__item.in-view {
+    opacity: 1;
+    transform: translateY(0);
+    will-change: auto;
+}
+
+.why-buy-sun__value {
+    font-family: var(--font-gotham);
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1;
+}
+
+.why-buy-sun__divider {
+    width: 60px;
+    height: 1px;
+    background-color: var(--color-white);
+    margin: 0 auto 1rem;
+}
+
+.why-buy-sun__label {
+    font-family: var(--font-futura);
+    font-size: 1rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Responsive */
+@media screen and (max-width: 1200px) {
+    .why-buy-sun__content {
+        padding: 4rem 2rem;
+    }
+    
+    .why-buy-sun__title {
+        font-size: 2rem;
+        margin-bottom: 3rem;
+    }
+    
+    .why-buy-sun__grid {
+        gap: 2.5rem;
+    }
+    
+    .why-buy-sun__value {
+        font-size: 3rem;
+    }
+}
+
+@media screen and (max-width: 960px) {
+    .why-buy-sun {
+        min-height: 80vh;
+    }
+    
+    .why-buy-sun__content {
+        padding: 3rem 1.5rem;
+    }
+    
+    .why-buy-sun__title {
+        font-size: 1.75rem;
+        margin-bottom: 2.5rem;
+    }
+    
+    .why-buy-sun__grid {
+        gap: 2rem;
+    }
+    
+    .why-buy-sun__value {
+        font-size: 2.5rem;
+    }
+    
+    .why-buy-sun__label {
+        font-size: 0.9375rem;
+    }
+}
+
+/* Mobile First - до 768px */
+@media screen and (max-width: 768px) {
+    .why-buy-sun {
+        min-height: 70vh;
+        background-attachment: scroll;
+    }
+    
+    .why-buy-sun__content {
+        padding: 3rem 1.25rem;
+    }
+    
+    .why-buy-sun__title {
+        font-size: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    
+    .why-buy-sun__grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+    
+    .why-buy-sun__value {
+        font-size: 2.25rem;
+    }
+    
+    .why-buy-sun__divider {
+        width: 50px;
+    }
+    
+    .why-buy-sun__label {
+        font-size: 0.875rem;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .why-buy-sun {
+        min-height: 60vh;
+    }
+    
+    .why-buy-sun__content {
+        padding: 2.5rem 1rem;
+    }
+    
+    .why-buy-sun__title {
+        font-size: 1.25rem;
+        margin-bottom: 2rem;
+    }
+    
+    .why-buy-sun__grid {
+        gap: 2rem;
+    }
+    
+    .why-buy-sun__value {
+        font-size: 2rem;
+    }
+}

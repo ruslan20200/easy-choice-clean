@@ -1,0 +1,167 @@
+/* ==========================================================================
+   BUY SUN - Benefits Section Styles
+   Новая секция преимуществ с иконками и синими плашками
+   ========================================================================== */
+
+.benefits {
+    padding: 4rem 0;
+    background-color: var(--color-white);
+}
+
+.benefits__container {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+.benefits__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    align-items: start;
+}
+
+.benefits__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    will-change: opacity, transform;
+}
+
+.benefits__card.in-view {
+    opacity: 1;
+    transform: translateY(0);
+    will-change: auto;
+}
+
+.benefits__icon {
+    width: 4rem;
+    height: 4rem;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.benefits__icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.benefits__title {
+    font-family: var(--font-gotham);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-black);
+    margin-bottom: 1rem;
+    line-height: 1.4;
+}
+
+.benefits__badge {
+    width: 100%;
+    background-color: var(--color-primary);
+    border-radius: 1rem;
+    padding: 1.25rem 1rem;
+    box-sizing: border-box;
+}
+
+.benefits__text {
+    font-family: var(--font-gotham);
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--color-white);
+    margin: 0;
+}
+
+/* Mobile First - до 768px */
+@media screen and (max-width: 768px) {
+    .benefits {
+        padding: 3rem 0;
+    }
+    
+    .benefits__container {
+        padding: 0 1rem;
+    }
+    
+    .benefits__grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+    
+    .benefits__card {
+        width: 100%;
+    }
+    
+    .benefits__icon {
+        width: 3.5rem;
+        height: 3.5rem;
+        margin-bottom: 1rem;
+    }
+    
+    .benefits__title {
+        font-size: 1.125rem;
+        margin-bottom: 0.875rem;
+    }
+    
+    .benefits__badge {
+        width: 100%;
+        padding: 1rem 0.875rem;
+        border-radius: 0.875rem;
+    }
+    
+    .benefits__text {
+        font-size: 0.8125rem;
+        line-height: 1.5;
+        text-align: center;
+    }
+}
+
+/* Tablet - от 769px до 1024px */
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+    .benefits__grid {
+        gap: 1.5rem;
+    }
+    
+    .benefits__badge {
+        padding: 1.125rem 0.875rem;
+    }
+    
+    .benefits__text {
+        font-size: 0.8125rem;
+    }
+}
+
+/* Desktop - от 1025px */
+@media screen and (min-width: 1025px) {
+    .benefits__container {
+        padding: 0 2.5rem;
+    }
+    
+    .benefits__grid {
+        gap: 2.5rem;
+    }
+    
+    .benefits__icon {
+        width: 4.5rem;
+        height: 4.5rem;
+    }
+    
+    .benefits__title {
+        font-size: 1.375rem;
+    }
+    
+    .benefits__badge {
+        padding: 1.5rem 1.25rem;
+    }
+    
+    .benefits__text {
+        font-size: 0.9375rem;
+    }
+}
+
